@@ -7,34 +7,28 @@ from selenium.webdriver.support.wait import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support import expected_conditions as EC
 
-from parser.base import BaseHTMLParser, IncorrectWordError, SearchFields
+from parser.base import BaseHTMLParser
+from parser.selenium_parser import IncorrectWordError, SeleniumHTMLParser
 from search.config import Config
 
 
 class SearchEngine:
     site_url: str = 'https://dictionary.cambridge.org/'
 
-    def __init__(self, config: Config = Config(), parser: BaseHTMLParser = BaseHTMLParser()):
-        self._set_config(config)
+    def __init__(self, config: Config = Config(), parser: BaseHTMLParser = SeleniumHTMLParser()):
         options = Options()
         options.set_capability('pageLoadStrategy', config.page_load_strategy)
         self.browser = Chrome(
             service=Service(ChromeDriverManager().install()),
             options=options
         )
+        self.config = config
         self.wait = WebDriverWait(self.browser, 30, 1)
+
         self.parser = parser
+        self.parser.set_search_fields(config.fields)
         self.parser.browser = self.browser
         self.parser.wait = self.wait
-
-    def _set_config(self, config: Config):
-        self.config = config
-        self.parser.search_fields = SearchFields()
-        if config.fields:
-            for field in config.fields:
-                self.parser.search_fields[field] = True
-        else:
-            self.parser.search_fields.choice_all()
 
     def get_translate(self, word: str) -> dict:
         input_element = self.wait.until(EC.presence_of_element_located(('id', 'searchword')))
@@ -42,6 +36,7 @@ class SearchEngine:
         input_element.clear()
         input_element.send_keys(word)
         input_element.send_keys(Keys.ENTER)
+
         try:
             return self.parser.get_data()
         except IncorrectWordError as e:
