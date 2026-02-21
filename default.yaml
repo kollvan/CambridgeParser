@@ -1,0 +1,17 @@
+version: '0.1'
+browser:
+  driver: 'chrome'
+  version: ''
+data:
+  language:
+    in: 'eng'
+    out: 'ru'
+  fields:
+    - translation
+    - transcription
+    - description
+  output:
+    name: 'json'
+    path: './json/'
+options:
+  load-strategy: 'eager'

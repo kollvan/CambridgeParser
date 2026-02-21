@@ -7,6 +7,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support import expected_conditions as EC
 
+
 from parser.base import BaseHTMLParser
 from parser.selenium_parser import IncorrectWordError, SeleniumHTMLParser
 from search.config import Config
