@@ -1,24 +1,6 @@
-from dataclasses import dataclass, fields
-
 import yaml
 
 from search.config import Config
-
-
-@dataclass
-class AllowedValues:
-    @classmethod
-    def allowed_values(cls):
-        return [f.name.lower() for f in fields(cls)]
-
-
-@dataclass
-class Drivers(AllowedValues):
-    CHROME: str = 'chrome'
-    EDGE: str = 'edge'
-    FIREFOX: str = 'firefox'
-    IE: str = 'ie'
-    SAFARI: str = 'safari'
 
 
 class LoadParamError(Exception):
@@ -30,17 +12,11 @@ class YAMLLoader:
         with open(path) as f:
             self.configuration = yaml.load(f, yaml.SafeLoader)
 
-    def get_main_param(self, keys, validator: AllowedValues):
+    def get_main_param(self, keys):
         current = self.configuration
         try:
             for key in keys:
                 current = current[key]
-            getattr(validator, current.upper())
-        except AttributeError as e:
-            raise LoadParamError(
-                f"Field {'.'.join(keys)}. An incorrect values was entered! "
-                f"Valid values: {', '.join(validator.allowed_values())}."
-            )
         except KeyError as e:
             raise LoadParamError(f'The {'.'.join(keys)} value is required.')
         return current
@@ -64,11 +40,10 @@ class YAMLLoader:
             'page_load_strategy': ['options', 'load-strategy'],
         }
         config = Config(
-            driver=self.get_main_param(params['driver'], validator=Drivers())
+            driver=self.get_main_param(params['driver'])
         )
 
         for name, path in params.items():
             if param := self.get_optional_param(path):
                 setattr(config, name, param)
         return config
-

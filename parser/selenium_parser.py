@@ -62,7 +62,7 @@ class SeleniumHTMLParser(BaseHTMLParser):
             )
         except TimeoutException as e:
             if self.wait.until(EC.visibility_of_element_located(DONT_EXIST_CARD_LOCATOR)):
-                raise IncorrectWordError('Incorrect word entered')
+                raise IncorrectWordError('Incorrect word entered.')
             raise e
         return cards
 
