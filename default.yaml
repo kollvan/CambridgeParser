@@ -3,9 +3,7 @@ browser:
   driver: 'chrome'
   version: ''
 data:
-  language:
-    in: 'eng'
-    out: 'ru'
+  language: 'polish'
   fields:
     - translation
     - transcription

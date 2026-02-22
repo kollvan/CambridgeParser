@@ -58,8 +58,7 @@ class YAMLLoader:
         params = {
             'driver': ['browser', 'driver'],
             'version_driver': ['browser', 'version'],
-            'in_language': ['data', 'language', 'in'],
-            'out_language': ['data', 'language', 'out'],
+            'out_language': ['data', 'language'],
             'fields': ['data', 'fields'],
             'output': ['data', 'output', 'name'],
             'page_load_strategy': ['options', 'load-strategy'],

@@ -1,6 +1,4 @@
 import os.path
-from os import PathLike
-from pathlib import Path
 
 from search.base import SearchEngine
 from search.loader import YAMLLoader
@@ -16,4 +14,4 @@ def main(words):
 
 
 if __name__ == '__main__':
-    main(['revival', 'distinctive', 'domestic', 'mealk'])
+    main(['trove', 'revival'])

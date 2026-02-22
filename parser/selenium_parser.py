@@ -23,7 +23,10 @@ class SeleniumHTMLParser(BaseHTMLParser):
 
     def get_translation(self, element: WebElement) -> str:
         TRANSLATION_LOCATOR = ('xpath', ".//span[contains(@class, 'trans')]")
-        return element.find_element(*TRANSLATION_LOCATOR).text
+        try:
+            return element.find_element(*TRANSLATION_LOCATOR).text
+        except Exception as e:
+            return ''
 
     def get_description(self, element: WebElement) -> str:
         DESCRIPTION_LOCATOR = ('xpath', ".//div[contains(@class, 'def ')]")
