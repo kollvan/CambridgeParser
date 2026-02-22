@@ -1,6 +1,6 @@
 import os.path
 
-from search.base import SearchEngine
+from search.engines.selengine import SearchEngine
 from search.loader import YAMLLoader
 
 
