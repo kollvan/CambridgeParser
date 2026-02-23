@@ -10,8 +10,8 @@ def main(words):
         engine = SearchEngine(config=loader.to_config())
     else:
         engine = SearchEngine()
-    print(engine.search_words(words))
+    return engine.search_words(words)
 
 
 if __name__ == '__main__':
-    main(['trove', 'revival'])
+    print(main(['offered', 'charge', 'instantly', 'draw']))

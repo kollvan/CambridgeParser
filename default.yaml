@@ -4,10 +4,6 @@ browser:
   version: ''
 data:
   language: 'polish'
-  fields:
-    - translation
-    - transcription
-    - description
   output:
     name: 'json'
     path: './json/'

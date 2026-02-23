@@ -39,11 +39,10 @@ class YAMLLoader:
             'output': ['data', 'output', 'name'],
             'page_load_strategy': ['options', 'load-strategy'],
         }
-        config = Config(
-            driver=self.get_main_param(params['driver'])
-        )
-
+        config = {
+            'driver': self.get_main_param(params['driver'])
+        }
         for name, path in params.items():
             if param := self.get_optional_param(path):
-                setattr(config, name, param)
-        return config
+                config[name] = param
+        return Config(**config)

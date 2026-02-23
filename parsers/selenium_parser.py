@@ -5,8 +5,8 @@ from selenium.common import TimeoutException
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 
-from parser.base import BaseHTMLParser, SearchFields
-from parser.exception import IncorrectWordError, HTMLParseError
+from parsers.base import BaseHTMLParser, SearchFields
+from parsers.exception import IncorrectWordError, HTMLParseError
 
 
 class SeleniumHTMLParser(BaseHTMLParser):

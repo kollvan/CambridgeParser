@@ -33,3 +33,4 @@ class BaseConfig(BaseModel):
     page_load_strategy: str = 'eager'
     audio_directory: str = '.'
     fields: List[str] = []
+
